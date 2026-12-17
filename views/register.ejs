@@ -1,0 +1,98 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main class="auth-page">
+  <div class="auth-shell">
+    <aside class="auth-aside">
+      <div>
+        <span class="eyebrow eyebrow-light">Join Dressroom</span>
+        <h1>Create your <em>account</em>.</h1>
+        <p>
+          Registration stores your password as a bcrypt hash, signs a JWT for
+          the new session and sends you straight to the protected dashboard.
+        </p>
+      </div>
+
+      <ul class="auth-points">
+        <li><span>01</span>Unique email address and validated form fields</li>
+        <li><span>02</span>Passwords hashed with bcrypt before saving</li>
+        <li><span>03</span>Signed in immediately after registration</li>
+      </ul>
+    </aside>
+
+    <section class="auth-card">
+      <span class="eyebrow">New account</span>
+      <h2>Register</h2>
+      <p class="auth-lede">All fields are required. Use at least 8 characters for the password.</p>
+
+      <% if (error) { %>
+      <div class="auth-alert" role="alert"><%= error %></div>
+      <% } %>
+
+      <form class="auth-form" action="/register" method="post" novalidate>
+        <input type="hidden" name="next" value="<%= next %>" />
+
+        <div class="auth-field">
+          <label for="name">Full name</label>
+          <input
+            id="name"
+            name="name"
+            type="text"
+            autocomplete="name"
+            required
+            value="<%= values.name %>"
+            placeholder="Your name"
+          />
+        </div>
+
+        <div class="auth-field">
+          <label for="email">Email address</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            required
+            value="<%= values.email %>"
+            placeholder="you@example.com"
+          />
+        </div>
+
+        <div class="auth-field">
+          <label for="password">Password</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            autocomplete="new-password"
+            required
+            minlength="8"
+            placeholder="At least 8 characters"
+          />
+        </div>
+
+        <div class="auth-field">
+          <label for="confirmPassword">Confirm password</label>
+          <input
+            id="confirmPassword"
+            name="confirmPassword"
+            type="password"
+            autocomplete="new-password"
+            required
+            minlength="8"
+            placeholder="Repeat your password"
+          />
+        </div>
+
+        <button class="btn btn-primary auth-submit" type="submit">Create account</button>
+      </form>
+
+      <p class="auth-switch">
+        Already have an account?
+        <a href="/login<%= next ? '?next=' + encodeURIComponent(next) : '' %>">Sign in</a>
+      </p>
+    </section>
+  </div>
+</main>
+
+<%- include('partials/footer') %>

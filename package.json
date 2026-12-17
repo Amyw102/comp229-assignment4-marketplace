@@ -1,0 +1,34 @@
+{
+  "name": "comp229-assignment4-marketplace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dress Store marketplace with JWT authentication built with Node.js, Express, Mongoose, MongoDB and EJS for COMP229 Assignment 4",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node seed/seed.js"
+  },
+  "keywords": [
+    "comp229",
+    "express",
+    "mongoose",
+    "mongodb",
+    "rest-api",
+    "ejs",
+    "jwt",
+    "authentication"
+  ],
+  "author": "Wu Yi",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "ejs": "^7.0.2",
+    "express": "^4.22.3",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.2"
+  }
+}

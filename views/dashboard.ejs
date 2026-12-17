@@ -1,0 +1,68 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main class="dashboard-page">
+  <section class="dashboard-hero">
+    <div>
+      <span class="eyebrow eyebrow-light">Protected area</span>
+      <h1>Welcome back, <em><%= currentUser.name %></em>.</h1>
+      <p>
+        You are signed in with a JSON Web Token. This page is rendered only when
+        the token is valid — guests are redirected to <code>/login</code>.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/">Browse the catalogue</a>
+        <a class="btn btn-ghost" href="/api/auth/me" target="_blank" rel="noreferrer">
+          View /api/auth/me
+        </a>
+      </div>
+    </div>
+
+    <form class="dashboard-logout" action="/logout" method="post">
+      <button class="btn btn-logout" type="submit">Logout of this session</button>
+    </form>
+  </section>
+
+  <section class="dash-grid">
+    <article class="dash-card">
+      <span class="eyebrow">Account</span>
+      <h2>Your profile</h2>
+      <dl class="dash-list">
+        <div><dt>Name</dt><dd><%= currentUser.name %></dd></div>
+        <div><dt>Email</dt><dd><%= currentUser.email %></dd></div>
+        <div>
+          <dt>Role</dt>
+          <dd><span class="role-badge"><%= currentUser.role %></span></dd>
+        </div>
+        <div><dt>Member since</dt><dd><%= memberSince %></dd></div>
+      </dl>
+    </article>
+
+    <article class="dash-card dash-card-dark">
+      <span class="eyebrow eyebrow-light">Token</span>
+      <h2>JWT session</h2>
+      <ul class="token-facts">
+        <li><span>Algorithm</span><strong>HS256</strong></li>
+        <li><span>Lifetime</span><strong>1 hour</strong></li>
+        <li><span>Storage</span><strong>HttpOnly cookie</strong></li>
+        <li><span>API header</span><strong>Authorization: Bearer</strong></li>
+      </ul>
+    </article>
+
+    <article class="dash-card">
+      <span class="eyebrow">Marketplace</span>
+      <h2>Store snapshot</h2>
+      <div class="dash-stats">
+        <div><strong><%= stats.productCount %></strong><span>Products</span></div>
+        <div><strong><%= stats.publishedCount %></strong><span>Published</span></div>
+        <div><strong><%= stats.categoryCount %></strong><span>Categories</span></div>
+      </div>
+      <p class="dash-note">
+        Product write requests now require a valid JWT; reading products and
+        the storefront remain public.
+      </p>
+    </article>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

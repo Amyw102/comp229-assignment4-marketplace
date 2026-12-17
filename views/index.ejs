@@ -1,0 +1,143 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<% if (loggedOut) { %>
+<div class="site-notice" role="status">You have been signed out. Your JWT cookie was cleared.</div>
+<% } %>
+
+<main>
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <span class="eyebrow">COMP229 · Online Marketplace</span>
+        <h1>The <em>marketplace</em> edit.</h1>
+        <p class="hero-lede">
+          A considered collection for men, women and teens — stored in MongoDB,
+          served by an Express REST API and rendered with EJS.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#catalogue">Browse the catalogue</a>
+          <a class="btn btn-ghost" href="/api/products" target="_blank" rel="noreferrer">
+            View JSON API
+          </a>
+        </div>
+
+        <dl class="hero-stats">
+          <div>
+            <dt>Products</dt>
+            <dd><%= products.length %></dd>
+          </div>
+          <div>
+            <dt>Published</dt>
+            <dd><%= publishedCount %></dd>
+          </div>
+          <div>
+            <dt>Categories</dt>
+            <dd><%= categories.length %></dd>
+          </div>
+        </dl>
+      </div>
+
+      <aside class="hero-panel" aria-label="Collection note">
+        <div class="panel-top">
+          <span class="panel-label">Autumn / Winter 2026</span>
+          <span class="panel-index">NO. 03</span>
+        </div>
+        <div class="panel-art" aria-hidden="true">
+          <span class="panel-ring ring-one"></span>
+          <span class="panel-ring ring-two"></span>
+          <span class="panel-word">DRESS<br />ROOM</span>
+        </div>
+        <div class="panel-bottom">
+          <span>Curated for the season</span>
+          <span>Men · Women · Teens</span>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="catalogue" id="catalogue">
+    <div class="catalogue-head">
+      <div>
+        <span class="eyebrow">Catalogue</span>
+        <h2>All products</h2>
+      </div>
+
+      <form class="search" action="/" method="get" role="search">
+        <% if (activeCategory) { %>
+        <input type="hidden" name="category" value="<%= activeCategory %>" />
+        <% } %>
+        <input
+          type="search"
+          name="name"
+          value="<%= searchTerm %>"
+          placeholder="Search by name…"
+          aria-label="Search products by name"
+        />
+        <button type="submit">Search</button>
+      </form>
+    </div>
+
+    <%
+      const searchSuffix = searchTerm
+        ? '&name=' + encodeURIComponent(searchTerm)
+        : '';
+      const allHref = searchTerm
+        ? '/?name=' + encodeURIComponent(searchTerm)
+        : '/';
+    %>
+
+    <div class="filters" aria-label="Filter by category">
+      <a class="chip <%= !activeCategory ? 'is-active' : '' %>" href="<%= allHref %>">
+        All
+      </a>
+      <% categories.forEach((category) => { %>
+      <a
+        class="chip <%= activeCategory === category.name ? 'is-active' : '' %>"
+        href="/?category=<%= encodeURIComponent(category.name) %><%= searchSuffix %>"
+      >
+        <%= category.name %>
+      </a>
+      <% }) %>
+    </div>
+
+    <% if (products.length === 0) { %>
+    <div class="empty-state">
+      <span class="eyebrow">Nothing here yet</span>
+      <h2>No products match this view.</h2>
+      <p>Try another category, clear the search, or add a product through the API.</p>
+      <a class="btn btn-primary" href="/">Reset the catalogue</a>
+    </div>
+    <% } else { %>
+    <div class="product-grid">
+      <% products.forEach((product) => { %>
+      <article class="product-card">
+        <div class="product-art" data-category="<%= product.category %>">
+          <span class="product-category"><%= product.category %></span>
+          <span class="product-initial" aria-hidden="true">
+            <%= product.name.charAt(0).toUpperCase() %>
+          </span>
+          <span class="status <%= product.published ? 'status-live' : 'status-draft' %>">
+            <%= product.published ? 'Published' : 'Draft' %>
+          </span>
+        </div>
+
+        <div class="product-body">
+          <h3><%= product.name %></h3>
+          <p><%= product.description %></p>
+          <div class="product-meta">
+            <span class="price">$<%= Number(product.price).toFixed(2) %></span>
+            <span class="stock <%= product.quantity > 0 ? '' : 'is-out' %>">
+              <%= product.quantity > 0 ? product.quantity + ' in stock' : 'Sold out' %>
+            </span>
+          </div>
+        </div>
+      </article>
+      <% }) %>
+    </div>
+    <% } %>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

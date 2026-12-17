@@ -1,0 +1,80 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main class="auth-page">
+  <div class="auth-shell">
+    <aside class="auth-aside">
+      <div>
+        <span class="eyebrow eyebrow-light">Member access</span>
+        <h1>Welcome back to <em>Dressroom</em>.</h1>
+        <p>
+          Sign in to open your dashboard and use the parts of the marketplace
+          that are protected by JSON Web Tokens.
+        </p>
+      </div>
+
+      <ul class="auth-points">
+        <li><span>01</span>Signed JWT session with a one-hour lifetime</li>
+        <li><span>02</span>Password checked against a bcrypt hash</li>
+        <li><span>03</span>Token stored in an HttpOnly cookie for pages</li>
+      </ul>
+
+      <div class="demo-box">
+        <strong>Demo accounts</strong>
+        <p>Admin: <code>admin@dressroom.test</code> / <code>Dressroom123!</code></p>
+        <p>Customer: <code>customer@dressroom.test</code> / <code>Customer123!</code></p>
+      </div>
+    </aside>
+
+    <section class="auth-card">
+      <span class="eyebrow">Account</span>
+      <h2>Sign in</h2>
+      <p class="auth-lede">Use the email and password you registered with.</p>
+
+      <% if (notice) { %>
+      <div class="auth-notice" role="status"><%= notice %></div>
+      <% } %>
+      <% if (error) { %>
+      <div class="auth-alert" role="alert"><%= error %></div>
+      <% } %>
+
+      <form class="auth-form" action="/login" method="post" novalidate>
+        <input type="hidden" name="next" value="<%= next %>" />
+
+        <div class="auth-field">
+          <label for="email">Email address</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            required
+            value="<%= values.email %>"
+            placeholder="you@example.com"
+          />
+        </div>
+
+        <div class="auth-field">
+          <label for="password">Password</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            required
+            placeholder="Your password"
+          />
+        </div>
+
+        <button class="btn btn-primary auth-submit" type="submit">Sign in</button>
+      </form>
+
+      <p class="auth-switch">
+        New to Dressroom?
+        <a href="/register<%= next ? '?next=' + encodeURIComponent(next) : '' %>">Create an account</a>
+      </p>
+    </section>
+  </div>
+</main>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,15 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main class="simple-page">
+  <span class="eyebrow">Error <%= status %></span>
+  <h1>Something interrupted the <em>catalogue</em>.</h1>
+  <ul class="error-list">
+    <% messages.forEach((message) => { %>
+    <li><%= message %></li>
+    <% }) %>
+  </ul>
+  <a class="btn btn-primary" href="/">Back to the catalogue</a>
+</main>
+
+<%- include('partials/footer') %>
